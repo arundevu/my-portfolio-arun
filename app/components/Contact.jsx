@@ -1,97 +1,153 @@
-import React, { useState } from 'react'
-import Image from 'next/image'
-import { assets } from '@/assets/assets'
-import { motion } from 'motion/react'
+'use client';
 
-const Contact = ({ isDarkMode }) => {
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Reveal } from "./ui";
 
-    const [result, setResult] = useState("");
+const Contact = () => {
+  const [result, setResult] = useState("");
 
-    const onSubmit = async (event) => {
-        event.preventDefault();
-        setResult("Sending....");
-        const formData = new FormData(event.target);
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    setResult("Sending...");
+    const formData = new FormData(event.target);
 
-        formData.append("access_key", "9888ed5d-49ee-42e9-9a14-d5810b96ffd4");
+    formData.append("access_key", "9888ed5d-49ee-42e9-9a14-d5810b96ffd4");
 
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData
-        });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
 
-        const data = await response.json();
+      const data = await response.json();
 
-        if (data.success) {
-            setResult("Form Submitted Successfully");
-            event.target.reset();
-        } else {
-            console.log("Error", data);
-            setResult(data.message);
-        }
-    };
+      if (data.success) {
+        setResult("Thank you — your message has been sent.");
+        event.target.reset();
+      } else {
+        console.log("Error", data);
+        setResult(data.message);
+      }
+    } catch (error) {
+      console.log("Error", error);
+      setResult("Something went wrong. Please try again.");
+    }
+  };
 
+  return (
+    <section
+      id="contact"
+      className="scroll-mt-20 border-t border-line bg-surface/40 py-24 lg:py-36"
+    >
+      <div className="container-editorial grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+        <Reveal>
+          <div className="flex items-center gap-4">
+            <span className="eyebrow">04</span>
+            <span className="h-px w-10 bg-line" />
+            <span className="eyebrow text-muted">Contact</span>
+          </div>
 
-    return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            id='contact' className={`w-full px-[12%] py-10 scroll-mt-20 bg-[url("/footer-bg-color.png")] bg-no-repeat bg-cover bg-center ${isDarkMode ? "dark:bg-none" : ""}`}>
-            <motion.h4
-                initial={{ y: -20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className='text-center mb-2 text-lg font-Ovo'>Connect with me</motion.h4>
-            <motion.h2
-                initial={{ y: -20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className='text-center text-5xl font-Ovo'>Get in touch</motion.h2>
+          <h2 className="section-title mt-6">
+            Let&apos;s begin a{" "}
+            <em className="font-normal italic text-accent">conversation</em>.
+          </h2>
 
-            <motion.p
-                initial={{ y: -20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.7 }}
-                className='text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo'>
-                I'd love to hear from you! If you have any questions or opportunities to discuss,
-                feel free to use the contact form below.</motion.p>
+          <p className="mt-6 max-w-md text-[14px] leading-[1.95] text-muted">
+            I&apos;d love to hear from you. Whether you have a project in mind, an
+            opportunity to discuss, or simply want to connect, feel free to reach
+            out.
+          </p>
 
-            <motion.form
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.9 }}
-                onSubmit={onSubmit} className='max-w-2xl mx-auto'>
-                <div className='grid gap-6 mt-10 mb-8 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]'>
-                    <motion.input
-                        initial={{ x: -50, opacity: 0 }}
-                        whileInView={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 1.1 }}
-                        type="text" placeholder="Your Name" required className={`flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md ${isDarkMode ? "dark:bg-darkHover/30 dark:border-white/90" : ""}`} name='name' />
-                    <motion.input
-                        initial={{ x: 50, opacity: 0 }}
-                        whileInView={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 1.2 }}
-                        type="email" placeholder="Your Email" required className={`flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md ${isDarkMode ? "dark:bg-darkHover/30 dark:border-white/90" : ""}`} name='email' />
-                </div>
-                <motion.textarea
-                    initial={{ y: 100, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 1.3 }}
-                    rows='6' placeholder="Your Message" required
-                    className={`w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md ${isDarkMode ? "dark:bg-darkHover/30 dark:border-white/90" : ""}`} name='message'>
-                </motion.textarea>
-                <motion.button 
-                whileHover={{scale:1.05}}
-                transition={{duration:0.3}}
-                type='submit' className={`cursor-pointer py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 ${isDarkMode ? "dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover" : ""}`}>
-                    Submit now <Image src={assets.right_arrow_white} alt='arrow' className='w-4' />
-                </motion.button>
-                <p className='mt-4'>
-                    {result}
+          <div className="mt-10 border-t border-line pt-7">
+            <span className="eyebrow text-muted">Direct email</span>
+            <a
+              href="mailto:arundevu1803@gmail.com"
+              className="mt-2 inline-block font-display text-[clamp(1.35rem,2.4vw,1.8rem)] font-light text-ink transition-colors duration-300 hover:text-accent"
+            >
+              arundevu1803@gmail.com
+            </a>
+          </div>
+
+          <div className="mt-8 flex items-center gap-7">
+            <a
+              href="https://github.com/arundevu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-muted transition-colors duration-300 hover:text-accent"
+            >
+              GitHub <ArrowUpRight />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/arun-devu-3247032b2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-muted transition-colors duration-300 hover:text-accent"
+            >
+              LinkedIn <ArrowUpRight />
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <form onSubmit={onSubmit} className="lg:pt-14">
+            <div className="grid gap-8 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="eyebrow text-muted">
+                  Your name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  placeholder="Jane Doe"
+                  required
+                  className="field-underline mt-2"
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="eyebrow text-muted">
+                  Your email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="jane@company.com"
+                  required
+                  className="field-underline mt-2"
+                />
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <label htmlFor="message" className="eyebrow text-muted">
+                Your message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                placeholder="Tell me about your project or opportunity..."
+                required
+                className="field-underline mt-2 resize-none"
+              />
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-5">
+              <button type="submit" className="btn-primary cursor-pointer">
+                Send message <ArrowRight />
+              </button>
+              {result && (
+                <p role="status" className="text-[13px] text-accent">
+                  {result}
                 </p>
-            </motion.form>
-        </motion.div>
-    )
-}
+              )}
+            </div>
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
 
-export default Contact
+export default Contact;

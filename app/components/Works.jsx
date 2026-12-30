@@ -1,59 +1,79 @@
-import { workData, assets } from '@/assets/assets'
-import Image from 'next/image'
-import React from 'react'
-import { motion } from 'motion/react'
+'use client';
 
-const Works = ({ isDarkMode }) => {
-    return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className='w-full px-[12%] py-10 scroll-mt-20' id='work'>
-            {/* <h4 className='text-center mb-2 text-lg font-Ovo'>What I Offer</h4> */}
-            <motion.h2
-                initial={{ y: -20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className='text-center text-5xl font-Ovo'>My Projects</motion.h2>
-            <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.7 }}
-                className={`text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo ${isDarkMode ? "dark:text-white/80" : ""}`}>
-               Projects that highlight my ability to build scalable mobile and web applications using React Native, React.js, and Angular with clean architecture and optimized performance.
-            </motion.p>
+import Image from "next/image";
+import { workData } from "@/assets/assets";
+import { ArrowUpRight, Reveal, SectionHeading } from "./ui";
 
+const Works = () => {
+  return (
+    <section
+      id="work"
+      className="scroll-mt-20 border-t border-line py-24 lg:py-36"
+    >
+      <div className="container-editorial">
+        <SectionHeading
+          number="03"
+          eyebrow="Selected work"
+          title={
+            <>
+              A curated <em className="font-normal italic text-accent">portfolio</em>.
+            </>
+          }
+          description="Projects that highlight my ability to build scalable mobile and web applications using React Native, React.js, and Angular with clean architecture and optimized performance."
+        />
 
-            <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.9}}
-                className={`grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] my-10 gap-5 ${isDarkMode ? "dark:text-black" : ""}`}>
-                {workData.map(({ title, description, bgImage }, index) => (
-                    
-                    <motion.div 
-                    whileHover={{scale:1.05}}
-                    transition={{duration:0.3}}
-                    key={index} className='aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group' style={{ backgroundImage: `url(${bgImage})` }}>
-                        <div className='bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7'>
-                            <div>
-                                <h2 className='font-semibold'>{title}</h2>
-                                <p className='text-sm text-gray-700'>{description}</p>
-                            </div>
-                            {title && (
-                                <div className='border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition'>
-                                    <a href="https://furniture-webapp-front-end.vercel.app/login" target="_blank">
-                                        <Image src={assets.send_icon} alt='arrow' className='w-5' />
-                                    </a>
-                                </div>
-                            )}
-                        </div>
-                    </motion.div>
-                ))}
-            </motion.div>
-        </motion.div>
-    )
-}
+        <div className="grid gap-10 sm:grid-cols-2 lg:gap-12">
+          {workData.map(({ title, description, bgImage }, index) => {
+            const projectTitle = title || `Project 0${index + 1}`;
+            const caption =
+              description && !/^soon/i.test(description.trim())
+                ? description
+                : "Case study coming soon";
 
-export default Works
+            return (
+              <Reveal key={bgImage} delay={(index % 2) * 0.1}>
+                <article className="group">
+                  <div className="relative aspect-[4/3] overflow-hidden border border-line bg-surface">
+                    <Image
+                      src={bgImage}
+                      alt={projectTitle}
+                      fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 560px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <span className="absolute top-4 left-4 border border-white/40 bg-ink/45 px-2.5 py-1 text-[9px] tracking-[0.22em] text-white backdrop-blur-sm">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <div className="mt-5 flex items-start justify-between gap-4 border-b border-line pb-5">
+                    <div>
+                      <h3 className="font-display text-[27px] font-normal leading-tight text-ink transition-colors duration-300 group-hover:text-accent">
+                        {projectTitle}
+                      </h3>
+                      <p className="mt-1.5 text-[13px] text-muted">{caption}</p>
+                    </div>
+                    {title && (
+                      <a
+                        href="https://furniture-webapp-front-end.vercel.app/login"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${projectTitle}`}
+                        className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-line text-ink transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white"
+                      >
+                        <ArrowUpRight />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Works;

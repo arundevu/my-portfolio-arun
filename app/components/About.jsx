@@ -1,81 +1,107 @@
-import React from 'react'
-import Image from 'next/image'
-import { assets, infoList, toolsData } from '@/assets/assets'
-import { motion } from 'motion/react'
+'use client';
 
-const About = ({ isDarkMode }) => {
-    return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            id='about' className='w-full px-[12%] py-10 scroll-mt-20'>
-            <motion.h4
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.3 }}
-                className='text-center mb-2 text-lg font-Ovo text-appBlue'>Who I Am</motion.h4>
-            <motion.h2
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className='text-center text-5xl font-Ovo'>About me</motion.h2>
-            <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8 }}
-                className='w-full flex flex-col lg:flex-row items-center gap-16 my-20'>
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6 }}
-                    className='w-68 sm:w-80 rounded-3xl max-w-none'><Image src={assets.arun_profile} alt='profile' className='w-180 h-120 rounded-3xl' /></motion.div>
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.8 }}
-                    className='flex-1'>
-                    <p className='mb-10 max-w-2xl font-Ovo'>Frontend and Mobile Developer with 4+ years of experience in React Native, React.js, and Angular.
-Skilled in building scalable applications, API integrations, and real-time features. Strong focus on
-performance optimization, clean architecture, and delivering high-quality user experiences.</p>
+import Image from "next/image";
+import { assets, infoList, toolsData } from "@/assets/assets";
+import { Reveal, SectionHeading } from "./ui";
 
-                    <motion.ul
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 1 }}
-                        className='grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl'>
-                        {infoList.map(({ icon, iconDark, title, description }, index) => (
-                            <motion.li
-                                whileHover={{ scale: 1.05 }}
-                                key={index} className={`border-[0.5px] border-gray-400 p-6 cursor-pointer rounded-xl hover:bg-lightHover hover:-translate-y-1 duration-500 hover:shadow-black ${isDarkMode ? "dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50" : ""}`}>
-                                <Image src={isDarkMode ? iconDark : icon} alt={title} className='w-7 mt-3' />
-                                <h3 className={`my-4 font-semibold text-gray-700 ${isDarkMode ? "dark:text-white" : ""}`}>{title}</h3>
-                                <p className={`text-gray-600 text-sm ${isDarkMode ? "dark:text-white/80" : ""}`}>{description}</p>
-                            </motion.li>
-                        ))}
-                    </motion.ul>
-                    <motion.h4
-                        initial={{ y: 20, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 1.3 }}
-                        className={`my-6 text-gray-700 font-Ovo ${isDarkMode ? "dark:text-white/80" : ""}`}>Tools I Use</motion.h4>
-                    <motion.ul
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 1.5 }}
-                        className='flex items-center gap-3 sm:gap-5'>
-                        {toolsData.map((tool, index) => (
-                            <motion.li
-                                whileInView={{ scale: 1.1 }}
-                                className='flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500' key={index} >
-                                <Image src={tool} alt='tool' className='w-5 sm:w-7' />
-                            </motion.li>
-                        ))}
-                    </motion.ul>
-                </motion.div>
-            </motion.div>
-        </motion.div>
-    )
-}
+const About = () => {
+  return (
+    <section id="about" className="container-editorial scroll-mt-20 py-24 lg:py-36">
+      <SectionHeading
+        number="01"
+        eyebrow="About me"
+        title={
+          <>
+            Design-minded engineer,{" "}
+            <em className="font-normal italic text-accent">detail-obsessed</em>.
+          </>
+        }
+      />
 
-export default About
+      <div className="grid items-start gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+        <Reveal className="mx-auto w-full max-w-[400px] lg:mx-0">
+          <div className="relative border border-line bg-surface/60 p-2.5">
+            <div className="relative aspect-[3/4] overflow-hidden">
+              <Image
+                src={assets.arun_profile}
+                alt="Arun Devu"
+                fill
+                sizes="(max-width: 1024px) 90vw, 380px"
+                className="object-cover object-top saturate-[0.85] transition-[filter,transform] duration-700 hover:saturate-100 hover:scale-[1.02]"
+              />
+            </div>
+          </div>
+          <div className="mt-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-muted">
+            <span className="h-px w-6 bg-accent" />
+            Based in Chennai, India
+          </div>
+        </Reveal>
+
+        <div>
+          <Reveal delay={0.1}>
+            <p className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-light leading-[1.35] text-ink">
+              I build mobile and web applications where{" "}
+              <em className="italic text-accent">clean architecture</em> meets a
+              considered user experience.
+            </p>
+            <p className="mt-6 max-w-2xl text-[14px] leading-[1.95] text-muted">
+              Frontend and Mobile Developer with 4+ years of experience in React
+              Native, React.js, and Angular. Skilled in building scalable
+              applications, API integrations, and real-time features. Strong focus
+              on performance optimization, clean architecture, and delivering
+              high-quality user experiences.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.2} className="mt-12">
+            <ul className="border-t border-line">
+              {infoList.map(({ title, description }, index) => (
+                <li
+                  key={title}
+                  className="grid grid-cols-[36px_1fr] items-start gap-4 border-b border-line py-5 sm:grid-cols-[48px_1fr] sm:gap-6"
+                >
+                  <span className="pt-1.5 text-[10px] tracking-[0.2em] text-accent">
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[23px] font-normal leading-tight text-ink">
+                      {title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+                      {description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.3} className="mt-10">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="eyebrow text-muted">Tools I use</span>
+              <span className="h-px w-8 bg-line" />
+            </div>
+            <ul className="flex flex-wrap items-center gap-3">
+              {toolsData.map((tool, index) => (
+                <li
+                  key={index}
+                  className="flex h-12 w-12 items-center justify-center border border-line bg-surface/40 transition-colors duration-300 hover:border-accent"
+                >
+                  <Image
+                    src={tool}
+                    alt="Development tool"
+                    width={26}
+                    height={26}
+                    className="h-6 w-6 object-contain opacity-75 transition-opacity duration-300 hover:opacity-100"
+                  />
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

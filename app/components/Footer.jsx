@@ -1,35 +1,52 @@
-import React from 'react'
-import Image from 'next/image'
-import { assets } from '@/assets/assets'
+import { ArrowUpRight } from "./ui";
 
-const Footer = ({isDarkMode}) => {
+const Footer = () => {
   return (
-    <div className='mt-20'>
-        <div className='text-center'>
-            <Image src={isDarkMode ? assets.arun_name_white : assets.arun_name_dark} alt='logo' className='w-36 mx-auto mb-2' />
-            <div className='w-max flex items-center gap-2 mx-auto'>
-                <Image src={isDarkMode ? assets.mail_icon_dark : assets.mail_icon} alt='mail' className='w-6' />
-                arundevu1803@gmail.com
-            </div>
+    <footer className="border-t border-line py-10">
+      <div className="container-editorial flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <div className="flex items-center gap-4">
+          <a href="#top" className="font-display text-[22px] tracking-[0.04em] text-ink">
+            Arun Devu
+          </a>
+          <span className="h-4 w-px bg-line" />
+          <p className="text-[11px] tracking-[0.06em] text-muted">
+            © {new Date().getFullYear()} All rights reserved.
+          </p>
         </div>
 
-        <div className='text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6'>
-            <p>All rights reserved.</p>
-            <ul className='flex items-center gap-10 justify-center mt-4 sm:mt-0 '>
-                <li>
-                    <a href="https://github.com/arundevu" target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/arun-devu-3247032b2/" target="_blank" rel="noopener noreferrer">
-                        LinkedIn
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-  )
-}
+        <ul className="flex items-center gap-7 text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+          <li>
+            <a
+              href="https://github.com/arundevu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors duration-300 hover:text-accent"
+            >
+              GitHub <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/arun-devu-3247032b2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors duration-300 hover:text-accent"
+            >
+              LinkedIn <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </li>
+          <li>
+            <a
+              href="mailto:arundevu1803@gmail.com"
+              className="inline-flex items-center gap-1 transition-colors duration-300 hover:text-accent"
+            >
+              Email <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  );
+};
 
-export default Footer
+export default Footer;
